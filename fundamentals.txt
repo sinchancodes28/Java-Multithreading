@@ -1,0 +1,101 @@
+Checkpoint 1.1 : PROCESS AND THREADS
+
+What is Process?
+A process is the program that is currently executing and has it's own memory and space. 
+what is thread?
+A thread is the lightweight program smallest unit of execution inside the process. Thread of the same process share the heap memory between the objects. Each thread has it's own stack  memory. 
+threads are easier to create and communicate through shared objects. 
+class Example {
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(() -> {
+            int number = 10;
+            System.out.println(number);
+        });
+
+        Thread t2 = new Thread(() -> {
+            int number = 20;
+            System.out.println(number);
+        });
+
+        t1.start();
+        t2.start();
+    }
+}
+Here t1 and t2 belongs to same java process and has its own memory and register 
+why threads are used?
+Responsiveness 
+CPU utilization 
+Background work
+
+Checkpoint 1.2 : CREATION OF THREADS 
+
+Thread , Runnable , Lambda 
+1. Thread : A class can extends the thread class and override the run method 
+class MyThread extends Thread {
+
+    @Override
+    public void run() {
+        System.out.println("Hello from " + getName());
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        new MyThread().start();
+    }
+}
+this method of thread creation is generally avoided because Java supports single inheritance so a class can't inherit another class. 
+2. Runnable : it is the interface that a class can implements. It separates the task and thread. 
+class Task implements Runnable {
+
+    @Override
+    public void run() {
+        System.out.println(
+            "Task on " + Thread.currentThread().getName()
+        );
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Task task = new Task();
+
+        Thread t1 = new Thread(task, "worker-1");
+
+        t1.start();
+    }
+}
+Start() vs Run()
+Start() : creates the new thread and JVM schedules the new thread 
+Run() : Normal method execution. 
+What if we call start() twice in same thread? 
+then java will throw illegalthreadStateException 
+3. Lambda : Runnable is the functional interface that has only one abstract method so that we can use the lambda for shorter.
+public class Main {
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(
+            () -> System.out.println("Lambda thread")
+        );
+
+        t1.start();
+    }
+}
+Quick check
+Remember these five points:
+1. There are three approaches: Thread, Runnable and Lambda.
+2. Runnable is preferred because it separates task from execution.
+3. Lambda works because Runnable is a functional interface.
+4. start() creates a new thread; run() is a normal method call when invoked directly.
+5. Calling start() twice on the same Thread object throws IllegalThreadStateException.
+
+Checkpoint 1.3 : THREAD LIFECYCLE AND STATES 
+
+Thread lifecycle : A thread in Java has six states: NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, and TERMINATED. A thread starts in NEW when its object is created. After calling start(), it enters RUNNABLE. It may enter BLOCKED while waiting for a lock, WAITING while waiting indefinitely, or TIMED_WAITING while waiting for a specified duration. Once its run() method completes, it enters TERMINATED. A terminated thread cannot be restarted.
+
+Checkpoint 1.4 : join() , sleep() , interrupt() 
+Join() :  wait until the next thread finishes.
+sleep() :  Pauses the current thread for the particular time , static method of thread class , doesn't release any locks.
+interrupt() : request the thread to stop the current activity. Doesn't forcefully terminate the thread.
